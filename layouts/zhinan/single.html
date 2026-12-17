@@ -1,0 +1,42 @@
+{{/* 一篇维权指南的正文页。
+    .Content 是 Markdown 转成的 HTML：## 会变成 h2，列表会变成 ul。
+    文章信息来自文件开头的 front matter，例如 .Title、.Date、.Params.category。 */}}
+{{ define "main" }}
+<div class="wrap article-page">
+  <nav class="crumb" aria-label="当前位置">
+    <a href="{{ "/" | relURL }}">首页</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ "zhinan/" | relURL }}">维权指南</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ .Title }}</span>
+  </nav>
+
+  <article class="article">
+    <header>
+      <p class="guide-kicker">{{ .Params.category }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="guide-meta">{{ .Date.Format "2006.01.02" }} · 阅读约 {{ .ReadingTime }} 分钟</p>
+    </header>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    <footer class="article-foot">
+      <a class="guide-more" href="{{ "zhinan/" | relURL }}">返回维权指南</a>
+      <p>文章仅供一般信息参考，具体情况请以法律规定和官方渠道为准。</p>
+    </footer>
+  </article>
+
+  {{- $related := where (where .Site.RegularPages "Section" .Section) "Params.category" .Params.category -}}
+  {{- $related = where $related "RelPermalink" "ne" .RelPermalink -}}
+  {{- with first 2 $related }}
+    <section class="article-related">
+      <h2>同一分类</h2>
+      <ul>
+        {{- range . }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+  {{- end }}
+</div>
+{{ end }}

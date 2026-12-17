@@ -1,0 +1,32 @@
+{{/* 按文章分类画一张示意图。列表卡片、精选横幅都会用到。
+    调用方式：{{ partial "guide-art.html" (dict "category" .Params.category) }} */}}
+{{- $category := .category -}}
+<svg viewBox="0 0 160 120" aria-hidden="true">
+  <rect width="160" height="120" rx="16" fill="#e7f4ec"/>
+  {{- if eq $category "劳动权益" -}}
+    <rect x="28" y="28" width="64" height="72" rx="8" fill="#fff"/>
+    <path stroke="#1c8a4c" stroke-width="3" d="M40 48h40M40 62h28M40 76h34"/>
+    <circle cx="112" cy="74" r="18" fill="#b7e0c6"/>
+    <path stroke="#166e3c" stroke-width="3" d="M104 74h16M112 66v16"/>
+  {{- else if eq $category "消费维权" -}}
+    <path fill="#fff" d="M46 42h68l-6 40H52z"/>
+    <path fill="none" stroke="#1c8a4c" stroke-width="3" d="M58 42c0-12 10-20 22-20s22 8 22 20"/>
+    <circle cx="68" cy="90" r="5" fill="#1c8a4c"/>
+    <circle cx="96" cy="90" r="5" fill="#1c8a4c"/>
+  {{- else if eq $category "租房纠纷" -}}
+    <path fill="#cfe8d8" d="M28 58 80 28l52 30v8H28z"/>
+    <rect x="48" y="66" width="64" height="34" fill="#fff"/>
+    <rect x="74" y="78" width="14" height="22" fill="#1c8a4c"/>
+    <circle cx="118" cy="86" r="10" fill="none" stroke="#c4a15a" stroke-width="3"/>
+    <path stroke="#c4a15a" stroke-width="3" d="M126 94 136 104"/>
+  {{- else if eq $category "借款纠纷" -}}
+    <rect x="48" y="22" width="64" height="80" rx="10" fill="#fff"/>
+    <rect x="58" y="36" width="28" height="16" rx="8" fill="#d9efe3"/>
+    <rect x="78" y="58" width="24" height="16" rx="8" fill="#1c8a4c"/>
+    <path stroke="#8aa394" stroke-width="3" d="M60 86h40"/>
+  {{- else -}}
+    <rect x="36" y="30" width="70" height="64" rx="8" fill="#fff"/>
+    <path fill="#1c8a4c" d="M36 30h24v16H36z"/>
+    <path stroke="#1c8a4c" stroke-width="3" d="M48 62h40M48 76h28"/>
+  {{- end -}}
+</svg>

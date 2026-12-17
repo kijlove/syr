@@ -1,0 +1,119 @@
+{{/* 网站导航页。content/daohang.md 里的 layout: daohang 会选中这个文件。
+    site.Data.sites 对应 data/sites.yaml，site.Data.regions 对应 data/regions.yaml。
+    模板只负责把全部卡片画出来。分类、标签和搜索是浏览器里的 directory.js 在筛选，不会重新请求服务器。
+    行首的 {{- 会吃掉前面的空白，让生成的 HTML 更紧凑。 */}}
+{{ define "main" }}
+{{- $catalog := site.Data.sites -}}
+{{- $regions := site.Data.regions -}}
+<div class="wrap directory">
+  <nav class="crumb" aria-label="当前位置">
+    <a href="{{ "/" | relURL }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.8 1.5 7.2V14h4.2v-4.2h4.6V14H14.5V7.2z"/></svg>首页</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">网站导航</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="hero-title"><span class="title-bar" aria-hidden="true"></span><span>常用维权网站，一站找到</span></h1>
+      <p class="hero-lead">官方渠道优先，查询用途与使用提示一目了然</p>
+    </div>
+    <form class="search" id="search-form" role="search">
+      <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m12.4 12.4 4 4"/></svg>
+      <label class="visually-hidden" for="q">搜索网站名称或用途</label>
+      <input id="q" type="search" placeholder="搜索网站名称或用途" autocomplete="off" enterkeyhint="search">
+      <button type="submit">搜索</button>
+    </form>
+    <div class="hero-art">{{ partial "hero-art.html" . }}</div>
+  </section>
+
+  <div class="board">
+    {{/* range 逐条取出分类。按钮上的 data-category 是给 directory.js 用的，不是给样式用的。 */}}
+    <nav class="sidebar" aria-label="网站分类">
+      {{- range $catalog.categories }}
+        <button type="button" class="side-item{{ if eq .id "all" }} is-active{{ end }}" data-category="{{ .id }}" aria-pressed="{{ if eq .id "all" }}true{{ else }}false{{ end }}">
+          <span class="side-icon">{{ partial "icon.html" (dict "name" .icon) }}</span>
+          <span>{{ .name }}</span>
+          <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m6 3 5 5-5 5"/></svg>
+        </button>
+      {{- end }}
+    </nav>
+
+    <div class="results">
+      <div class="filters" role="group" aria-label="按性质筛选">
+        <button type="button" class="chip is-active" data-tag="all" aria-pressed="true">全部</button>
+        <button type="button" class="chip" data-tag="official" aria-pressed="false">官方平台</button>
+        <button type="button" class="chip" data-tag="commercial" aria-pressed="false">商业辅助</button>
+        <button type="button" class="chip" data-tag="free" aria-pressed="false">免费</button>
+        <button type="button" class="chip" data-tag="paid" aria-pressed="false">部分收费</button>
+      </div>
+      <div class="cards" id="cards">
+        {{- range $catalog.sites }}
+          {{ partial "site-card.html" . }}
+        {{- end }}
+      </div>
+      <p class="empty" id="empty" hidden>没有符合条件的网站。换一个分类、标签，或缩短关键词。</p>
+      <p class="visually-hidden" id="result-status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section class="local" aria-label="地方办事入口">
+    <div class="local-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a6.2 6.2 0 0 0-6.2 6.2c0 4.6 6.2 12.8 6.2 12.8s6.2-8.2 6.2-12.8A6.2 6.2 0 0 0 12 2.5zm0 8.4a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg>
+      <span>地方办事入口</span>
+    </div>
+    <label class="region-label" for="region">所在地：
+      <select id="region">
+        <option value="">请选择省市</option>
+        {{/* 三个办事链接先不写 href。选中省市后，脚本从 option 的 data-* 读出地址再赋给链接。 */}}
+        {{- range $regions }}
+          <option value="{{ .id }}" data-hrss="{{ .hrss }}" data-hrss-name="{{ .hrss_name }}" data-arbitration="{{ .arbitration }}" data-arbitration-name="{{ .arbitration_name }}" data-aid="{{ .aid }}" data-aid-name="{{ .aid_name }}">{{ .name }}</option>
+        {{- end }}
+      </select>
+    </label>
+    <div class="local-links">
+      <a class="local-link is-disabled" id="link-hrss" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M8 14.5c1.2 1 2.6 1.5 4 1.5s2.8-.5 4-1.5M7.5 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm9 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5.2 18.2v-1a2.4 2.4 0 0 1 2.4-2.4h1.4m6.8 3.4v-1a2.4 2.4 0 0 0-2.4-2.4h-1.4"/></svg>
+        <span>当地人社部门</span>
+        <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 12 12 4M6 4h6v6"/></svg>
+      </a>
+      <a class="local-link is-disabled" id="link-arbitration" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="m6 14 3.4-3.4 1.8 1.8L7.8 15.8zM11 8.6l1.8-1.8 3.6 3.6-1.8 1.8zM14.2 6l1.6 1.6M5 19h8"/></svg>
+        <span>劳动仲裁办事渠道</span>
+        <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 12 12 4M6 4h6v6"/></svg>
+      </a>
+      <a class="local-link is-disabled" id="link-aid" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 4v13M8.2 7h7.6M8.4 7 6 12.2a2.6 2.6 0 0 0 4.8 0L8.4 7zm7.2 0L18 12.2a2.6 2.6 0 0 1-4.8 0L15.6 7zM9.2 19h5.6"/></svg>
+        <span>法律援助机构</span>
+        <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 12 12 4M6 4h6v6"/></svg>
+      </a>
+    </div>
+    <p class="local-note">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M10 9v5"/><circle cx="10" cy="6.2" r=".8" fill="currentColor"/></svg>
+      <span>地区不同，办理规则与入口可能不同。</span>
+    </p>
+  </section>
+
+  {{/* 没启用 JavaScript 时，下拉框无法切换链接，所以把全部地区的入口直接列出来。 */}}
+  <noscript>
+    <div class="region-static">
+      <p>当前浏览器没有启用脚本。下面可以直接打开已收录地区的办事入口。</p>
+      {{- range $regions }}
+        <section>
+          <h2>{{ .name }}</h2>
+          <a href="{{ .hrss }}" target="_blank" rel="noopener noreferrer">{{ .hrss_name }}</a>
+          <a href="{{ .arbitration }}" target="_blank" rel="noopener noreferrer">{{ .arbitration_name }}</a>
+          <a href="{{ .aid }}" target="_blank" rel="noopener noreferrer">{{ .aid_name }}</a>
+        </section>
+      {{- end }}
+    </div>
+  </noscript>
+
+  <p class="disclaimer">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><path stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M10 9v5"/><circle cx="10" cy="6.2" r=".8" fill="currentColor"/></svg>
+    外部网站可能需要登录，服务范围与入口以官方公布为准。
+  </p>
+</div>
+{{/* 脚本放在卡片后面，并且不加 defer，这样它执行时卡片已经在页面上。 */}}
+{{- $js := resources.Get "js/directory.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

@@ -1,0 +1,12 @@
+{{/* 给 content 里写了 layout: plain 的页面用，例如维权指南和实用工具。
+    .Title、.Params.lead 都来自该页面开头的 front matter。 */}}
+{{ define "main" }}
+<div class="wrap">
+  <section class="plain">
+    <p class="eyebrow">{{ .Title }}</p>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Params.lead }}</p>
+    <a class="goto-btn goto-btn-lg" href="{{ "daohang/" | relURL }}">去网站导航</a>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,14 @@
+{{/* 访问不存在的地址时由 Hugo 自动使用，不用在 content 里再建一个页面。 */}}
+{{ define "main" }}
+<div class="wrap">
+  <section class="plain">
+    <p class="eyebrow">404</p>
+    <h1>页面不存在</h1>
+    <p>这个地址没有对应内容。</p>
+    <div class="home-actions">
+      <a class="goto-btn goto-btn-lg" href="{{ "/" | relURL }}">回首页</a>
+      <a class="text-link" href="{{ "daohang/" | relURL }}">去网站导航</a>
+    </div>
+  </section>
+</div>
+{{ end }}

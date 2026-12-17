@@ -1,0 +1,14 @@
+{{/* 一篇文章在列表里的卡片。传入的 . 是 Hugo 的 Page。
+    data-category、data-search、data-date 给 assets/js/guide.js 做筛选、搜索和排序。
+    这些属性不会显示在页面上。 */}}
+<article class="guide-card" data-guide-card data-category="{{ .Params.category }}" data-date="{{ .Date.Unix }}" data-search="{{ printf "%s %s %s" .Title .Summary .Params.category }}">
+  <a class="guide-card-link" href="{{ .RelPermalink }}">
+    <span class="guide-thumb">{{ partial "guide-art.html" (dict "category" .Params.category) }}</span>
+    <span class="guide-card-body">
+      <span class="guide-kicker">{{ .Params.category }}</span>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Summary }}</p>
+      <p class="guide-meta">{{ .Date.Format "2006.01.02" }} · 阅读约 {{ .ReadingTime }} 分钟</p>
+    </span>
+  </a>
+</article>

@@ -1,0 +1,43 @@
+# 站点配置。Hugo 启动时先读这个文件，再去找 content、layouts、data。
+# baseURL 是网站将来发布后的地址。本地用 hugo server 预览时，页面链接仍然是 /daohang/ 这种站内路径。
+baseURL = "https://shenyuan.ren/"
+languageCode = "zh-cn"
+title = "伸冤人"
+# 正文里有中文。打开后 Hugo 统计字数时按字而不是按空格切。
+hasCJKLanguage = true
+# 关掉 Hugo 自带的标签页、分类页，避免生成空的 /tags/、/categories/。
+# 维权指南的分类不走这套机制，而是写在每篇文章开头的 category 字段里。
+disableKinds = ["taxonomy", "term"]
+
+# 页面里的图标是内联 SVG。整页压缩会把路径数据改坏，所以只压缩样式和脚本。
+# 样式和脚本的压缩写在 layouts/partials/head.html 和 layouts/_default/daohang.html 里。
+[minify]
+  disableHTML = true
+
+# 这里的值可以在任意模板里用 site.Params.brand 读到。改名字不用去每个页面里找。
+[params]
+  brand = "伸冤人"
+  brandEn = "SHENYUAN.REN"
+  description = "常用维权网站，一站找到。官方渠道优先，查询用途与使用提示一目了然。"
+
+# 顶栏菜单。pageRef 指向 content 里的页面，weight 越小越靠前。
+# 模板用 site.Menus.main 循环出这些链接，并用 IsMenuCurrent 判断哪一项该高亮。
+[[menus.main]]
+  name = "首页"
+  pageRef = "/"
+  weight = 10
+
+[[menus.main]]
+  name = "维权指南"
+  pageRef = "/zhinan"
+  weight = 20
+
+[[menus.main]]
+  name = "网站导航"
+  pageRef = "/daohang"
+  weight = 30
+
+[[menus.main]]
+  name = "实用工具"
+  pageRef = "/gongju"
+  weight = 40

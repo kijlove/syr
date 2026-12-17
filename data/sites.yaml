@@ -1,0 +1,110 @@
+# 网站导航的全部数据。Hugo 把它读成 site.Data.sites。
+# 改完保存即可，hugo server 会自动重新生成页面，不用改模板。
+#
+# categories：左侧分类。id 给程序用，name 是页面上的文字，icon 对应 layouts/partials/icon.html。
+# sites：右侧卡片。category 必须是上面某个 id。
+# tags 可填 official（官方平台）、free（免费）、commercial（商业辅助）、paid（部分收费）。
+# 只有一个官网时写 url；有多个官网时改写 links，按钮会展开选择。
+
+categories:
+  - id: all
+    name: 全部资源
+    icon: grid
+  - id: laws
+    name: 法律法规
+    icon: scales
+  - id: cases
+    name: 案例查询
+    icon: book
+  - id: company
+    name: 企业信息
+    icon: building
+  - id: complaint
+    name: 投诉举报
+    icon: shield
+  - id: public
+    name: 公共法律服务
+    icon: service
+  - id: litigation
+    name: 诉讼与执行
+    icon: gavel
+  - id: commercial
+    name: 商业辅助工具
+    icon: chart
+
+sites:
+  - name: 国家法律法规数据库
+    domain: flk.npc.gov.cn
+    url: https://flk.npc.gov.cn/
+    purpose: 查法律、行政法规及司法解释。
+    category: laws
+    tags: [official, free]
+    icon: law
+
+  - name: 人民法院案例库
+    domain: rmfyalk.court.gov.cn
+    url: https://rmfyalk.court.gov.cn/
+    purpose: 了解参考案例与裁判思路。
+    category: cases
+    tags: [official]
+    icon: court
+
+  - name: 中国裁判文书网
+    domain: wenshu.court.gov.cn
+    url: https://wenshu.court.gov.cn/
+    purpose: 查询依法公开的裁判文书。
+    category: cases
+    tags: [official]
+    icon: document
+
+  - name: 国家企业信用信息公示系统
+    domain: gsxt.gov.cn
+    url: https://www.gsxt.gov.cn/
+    purpose: 核对公司名称、登记住所与经营状态。
+    category: company
+    tags: [official, free]
+    icon: company
+
+  - name: 全国12315平台
+    domain: 12315.cn
+    url: https://www.12315.cn/
+    purpose: 消费投诉与举报。
+    category: complaint
+    tags: [official]
+    icon: hotline
+
+  - name: 中国法律服务网
+    domain: 12348.gov.cn
+    url: https://www.12348.gov.cn/
+    purpose: 查找公共法律服务与法律援助信息。
+    category: public
+    tags: [official]
+    icon: aid
+
+  - name: 中国执行信息公开网
+    domain: zxgk.court.gov.cn
+    url: https://zxgk.court.gov.cn/
+    purpose: 查询依法公开的执行信息。
+    category: litigation
+    tags: [official]
+    icon: hammer
+
+  - name: 信用中国
+    domain: creditchina.gov.cn
+    url: https://www.creditchina.gov.cn/
+    purpose: 查询公开信用信息。
+    category: company
+    tags: [official]
+    icon: credit
+
+  - name: 企查查 / 天眼查
+    domain: qcc.com / tianyancha.com
+    purpose: 企业信息辅助检索，重要信息以官方来源为准。
+    category: commercial
+    tags: [commercial, paid]
+    icon: search
+    links:
+      - name: 企查查
+        url: https://www.qcc.com/
+      - name: 天眼查
+        url: https://www.tianyancha.com/

@@ -1,0 +1,32 @@
+{{/* 首页模板。Hugo 见到 layouts/index.html，就用它渲染 content/_index.md，不再套普通单页模板。
+    len site.Data.sites.sites 直接数 data/sites.yaml 里的条目，首页数字会跟着数据变。 */}}
+{{ define "main" }}
+<div class="wrap page-home">
+  <section class="hero hero-home">
+    <div class="hero-copy">
+      <h1 class="hero-title"><span class="title-bar" aria-hidden="true"></span><span>常用维权网站，放在一处查</span></h1>
+      <p class="hero-lead">官方渠道优先。按分类、用途和收费情况筛选，再跳转到对应官网。</p>
+      <div class="home-actions">
+        <a class="goto-btn goto-btn-lg" href="{{ "daohang/" | relURL }}">进入网站导航</a>
+        <p class="home-count">当前收录 {{ len site.Data.sites.sites }} 个入口</p>
+      </div>
+    </div>
+    <div class="hero-art">{{ partial "hero-art.html" . }}</div>
+  </section>
+
+  <section class="home-points" aria-label="网站导航能做什么">
+    <article>
+      <h2>按用途查找</h2>
+      <p>每条写明适合查什么，例如法规、裁判文书、企业登记或消费投诉。</p>
+    </article>
+    <article>
+      <h2>官方和商业分开</h2>
+      <p>可以用「官方平台」「免费」「商业辅助」「部分收费」缩小范围。</p>
+    </article>
+    <article>
+      <h2>地方办事入口</h2>
+      <p>选好省市后，打开当地人社部门、劳动仲裁和法律援助页面。</p>
+    </article>
+  </section>
+</div>
+{{ end }}

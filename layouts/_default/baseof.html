@@ -1,0 +1,15 @@
+{{/* 所有页面共用的外壳。各页面只替换 main 里面的内容。
+    具体页面在自己的模板里写 {{ define "main" }}，就会填进下面的 block。
+    点号 . 是当前页面。partial 会把这个页面原样传进去。 */}}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{{/* 一张网站卡片。调用时 . 就是 data/sites.yaml 里的一条记录。
+    data-category、data-tags、data-search 会被 directory.js 读走，用来决定这张卡片显不显示。
+    只有 url 时合成一个链接；写了 links 时改成按钮，点开后再选择具体网站。 */}}
+{{- $tags := .tags | default slice -}}
+{{- $commercial := in $tags "commercial" -}}
+{{- $paid := in $tags "paid" -}}
+{{- $labels := dict "official" "官方" "free" "免费" "commercial" "商业辅助" "paid" "部分收费" -}}
+{{- $links := .links -}}
+{{- if not $links -}}
+  {{- $links = slice (dict "name" .name "url" .url) -}}
+{{- end -}}
+<article class="card" data-card data-category="{{ .category }}" data-tags="{{ delimit $tags "," }}" data-search="{{ printf "%s %s %s" .name .domain .purpose }}">
+  <div class="card-head">
+    <span class="card-icon">{{ partial "icon.html" (dict "name" .icon) }}</span>
+    <div>
+      <h2>{{ .name }}</h2>
+      {{- with .domain }}<p class="domain">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+  <p class="purpose"><span>用途：</span>{{ .purpose }}</p>
+  <div class="card-foot">
+    <div class="tags">
+      {{- if and $commercial $paid }}
+        <span class="tag tag-warm">商业辅助 · 部分收费</span>
+      {{- else }}
+        {{- range $tags }}
+          {{- $label := index $labels . -}}
+          <span class="tag{{ if or (eq . "commercial") (eq . "paid") }} tag-warm{{ end }}">{{ $label }}</span>
+        {{- end }}
+      {{- end }}
+    </div>
+    <div class="goto">
+      {{- if eq (len $links) 1 }}
+        <a class="goto-btn" href="{{ (index $links 0).url }}" target="_blank" rel="noopener noreferrer">前往官网<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 12 12 4M6 4h6v6"/></svg></a>
+      {{- else }}
+        <button type="button" class="goto-btn" aria-haspopup="true" aria-expanded="false" data-menu-button>前往官网<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 12 12 4M6 4h6v6"/></svg></button>
+        <div class="goto-menu" data-menu hidden>
+          {{- range $links }}
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+          {{- end }}
+        </div>
+      {{- end }}
+    </div>
+  </div>
+</article>

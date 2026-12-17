@@ -1,0 +1,40 @@
+{{/* 按 name 选择图标。侧栏用 24 像素的线条图标，卡片用 48 像素、自带底色的图标。
+    新增一种图标时，在下面加一个 else if，并在数据文件的 icon 字段里写同一个名字。 */}}
+{{- $name := .name -}}
+{{- if eq $name "grid" -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>
+{{- else if eq $name "scales" -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3.5v14M8 19.5h8M7 7h10M7.2 7 4.5 12.5a3 3 0 0 0 5.4 0L7.2 7zm9.6 0 2.7 5.5a3 3 0 0 1-5.4 0L16.8 7z"/></svg>
+{{- else if eq $name "book" -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 5.5h6.2A2.8 2.8 0 0 1 14 8.3V19a2.4 2.4 0 0 0-2.4-2.2H5zM19 5.5h-6.2A2.8 2.8 0 0 0 10 8.3V19a2.4 2.4 0 0 1 2.4-2.2H19z"/></svg>
+{{- else if eq $name "building" -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 20V6.5L12 4l7 2.5V20M9 20v-4h6v4M9 9.5h.01M12 9.5h.01M15 9.5h.01M9 13h.01M12 13h.01M15 13h.01"/></svg>
+{{- else if eq $name "shield" -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3.5 19 6v5.4c0 4-2.8 6.7-7 8.1-4.2-1.4-7-4.1-7-8.1V6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 12.2 11 14l4-4.2"/></svg>
+{{- else if eq $name "service" -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 14.5c1.2 1 2.6 1.5 4 1.5s2.8-.5 4-1.5M7.2 11a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zm9.6 0a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM4.8 18.5v-1.2a2.6 2.6 0 0 1 2.6-2.6h1.2m7 3.8v-1.2a2.6 2.6 0 0 0-2.6-2.6h-1.2"/></svg>
+{{- else if eq $name "gavel" -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4.2-4.2 2.1 2.1L7.1 15.1zM10.2 7.7l2.2-2.2 4.2 4.2-2.2 2.2zM14 4.5l2.2 2.2M4.5 19.5h9"/></svg>
+{{- else if eq $name "chart" -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4.5 19.5h15M7 16V11m5 5V7m5 9v-4"/></svg>
+{{- else if eq $name "law" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FDECEC"/><path fill="#D64545" d="M14 12h14.5a6 6 0 0 1 6 6v18H20a6 6 0 0 0-6 6V12z"/><path fill="#F7D7A8" d="M18 18h12v2.2H18zm0 5h12v2.2H18zm0 5h8v2.2h-8z"/></svg>
+{{- else if eq $name "court" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#E7F1FB"/><path fill="#2E6FBF" d="M8 20.5 24 11l16 9.5v2.4H8z"/><path fill="#2E6FBF" d="M13 23h3.2v11H13zm6.2 0h3.2v11h-3.2zm6.3 0H29v11h-3.3zm6.3 0h3.2v11H32zM10 34.5h28V38H10z"/></svg>
+{{- else if eq $name "document" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#E7F6EE"/><path fill="#1F8A4C" d="M16 10h11l7 7v21H16z"/><path fill="#B7E3C8" d="M27 10v7h7"/><path fill="#fff" d="M20 24h10v2H20zm0 5h10v2H20zm0 5h7v2h-7z"/></svg>
+{{- else if eq $name "company" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#E7F6EE"/><path fill="#1F8A4C" d="M12 38V16l10-6 10 6v22H12z"/><path fill="#fff" d="M18 20h3v3h-3zm7 0h3v3h-3zM18 26h3v3h-3zm7 0h3v3h-3zM20 32h6v6h-6z"/></svg>
+{{- else if eq $name "hotline" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#E7F0FC"/><path fill="#2C6ECB" d="M24 8.5 36 13v8.2c0 7.2-4.8 11.6-12 14.3-7.2-2.7-12-7.1-12-14.3V13z"/><path fill="#fff" d="M17.2 24.6c.8 1.6 2.2 3 3.8 3.8l1.6-1.6c.2-.2.5-.3.8-.2 1 .3 1.8.5 2.6.5.4 0 .8.3.8.8v2.4c0 .4-.4.8-.8.8-5.2 0-9.4-4.2-9.4-9.4 0-.4.4-.8.8-.8h2.4c.4 0 .8.3.8.8 0 .8.2 1.6.5 2.6.1.3 0 .6-.2.8z"/></svg>
+{{- else if eq $name "aid" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#E7F6EE"/><path fill="#1F8A4C" d="M23 11h2v14h-2zM15 15h18v2.2H15z"/><path fill="none" stroke="#1F8A4C" stroke-width="2" d="M13 30.5c0 3.2 2.3 5 4.8 5s4.8-1.8 4.8-5M25.4 30.5c0 3.2 2.3 5 4.8 5s4.8-1.8 4.8-5"/><path stroke="#1F8A4C" stroke-width="1.6" d="M18 17.2 13.2 24M30 17.2 34.8 24"/><path fill="#1F8A4C" d="M17 36h14v2.4H17z"/></svg>
+{{- else if eq $name "hammer" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#E8F5EE"/><path fill="#1B6B43" d="m13 29 9-9 4 4-9 9z"/><path fill="#1B6B43" d="m23 16 4-4 9 9-4 4z"/><path fill="#1B6B43" d="M15 36h16v3H15z"/></svg>
+{{- else if eq $name "credit" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FDECEC"/><path fill="#E04B4B" d="M24 9 36.5 14v8.5c0 7-4.7 11.4-12.5 14.5C16.2 33.9 11.5 29.5 11.5 22.5V14z"/><text x="24" y="29" text-anchor="middle" fill="#fff" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif">信</text></svg>
+{{- else if eq $name "search" -}}
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#F8F1E4"/><circle cx="22" cy="22" r="8" fill="none" stroke="#C4843A" stroke-width="2.4"/><path stroke="#C4843A" stroke-width="2.4" stroke-linecap="round" d="m28 28 6 6"/><path fill="#C4843A" d="M16 34h10v2.4H16z"/></svg>
+{{- else -}}
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+{{- end -}}

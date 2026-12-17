@@ -1,0 +1,77 @@
+# 地方办事入口，模板里是 site.Data.regions。
+# 下拉框的选项和三个链接地址都从这里来。
+# 只收录能打开的省级办事入口。
+# 劳动仲裁没有单独网站时，链到该省人社部门，在站内查找仲裁栏目。
+# 字段名用下划线。Hugo 读取数据文件时会把键名转成小写，驼峰名字会变得难认。
+
+- id: beijing
+  name: 北京市
+  hrss: https://rsj.beijing.gov.cn/
+  hrss_name: 北京市人力资源和社会保障局
+  arbitration: https://fuwu.rsj.beijing.gov.cn/zhrs/api4/arbitration/html/home/index
+  arbitration_name: 北京市劳动人事争议调解仲裁网上服务平台
+  aid: https://bj.12348.gov.cn/
+  aid_name: 北京法律服务网
+
+- id: tianjin
+  name: 天津市
+  hrss: https://hrss.tj.gov.cn/
+  hrss_name: 天津市人力资源和社会保障局
+  arbitration: https://hrss.tj.gov.cn/
+  arbitration_name: 天津市人力资源和社会保障局，站内查找劳动人事争议仲裁
+  aid: https://tj.12348.gov.cn/
+  aid_name: 天津法律服务网
+
+- id: shanghai
+  name: 上海市
+  hrss: https://rsj.sh.gov.cn/
+  hrss_name: 上海市人力资源和社会保障局
+  arbitration: https://rsj.sh.gov.cn/
+  arbitration_name: 上海市人力资源和社会保障局，站内查找劳动人事争议仲裁
+  aid: https://sh.12348.gov.cn/
+  aid_name: 12348上海法网
+
+- id: jiangsu
+  name: 江苏省
+  hrss: https://jshrss.jiangsu.gov.cn/
+  hrss_name: 江苏省人力资源和社会保障厅
+  arbitration: https://jshrss.jiangsu.gov.cn/
+  arbitration_name: 江苏省人力资源和社会保障厅，站内查找劳动人事争议仲裁
+  aid: https://js.12348.gov.cn/
+  aid_name: 江苏12348公共法律服务
+
+- id: zhejiang
+  name: 浙江省
+  hrss: https://rlsbt.zj.gov.cn/
+  hrss_name: 浙江省人力资源和社会保障厅
+  arbitration: https://rlsbt.zj.gov.cn/
+  arbitration_name: 浙江省人力资源和社会保障厅，站内查找劳动人事争议仲裁
+  aid: https://12348.sft.zj.gov.cn/main/index
+  aid_name: 12348浙江法网
+
+- id: guangdong
+  name: 广东省
+  hrss: https://hrss.gd.gov.cn/
+  hrss_name: 广东省人力资源和社会保障厅
+  arbitration: https://hrss.gd.gov.cn/
+  arbitration_name: 广东省人力资源和社会保障厅，站内查找劳动人事争议仲裁
+  aid: https://gd.12348.gov.cn/
+  aid_name: 广东法律服务网
+
+- id: chongqing
+  name: 重庆市
+  hrss: https://rlsbj.cq.gov.cn/
+  hrss_name: 重庆市人力资源和社会保障局
+  arbitration: https://rlsbj.cq.gov.cn/
+  arbitration_name: 重庆市人力资源和社会保障局，站内查找劳动人事争议仲裁
+  aid: https://cq.12348.gov.cn/
+  aid_name: 重庆法律服务网
+
+- id: sichuan
+  name: 四川省
+  hrss: https://rst.sc.gov.cn/
+  hrss_name: 四川省人力资源和社会保障厅
+  arbitration: https://rst.sc.gov.cn/
+  arbitration_name: 四川省人力资源和社会保障厅，站内查找劳动人事争议仲裁
+  aid: https://sc.12348.gov.cn/
+  aid_name: 12348四川法网

@@ -1,0 +1,21 @@
+{{/* 顶栏。site.Menus.main 来自 hugo.toml。
+    $ 始终表示传进这个 partial 的页面；range 里面的 . 变成当前菜单项，所以判断高亮要写 $.IsMenuCurrent。
+    relURL 把站内路径写成 /daohang/，不把 baseURL 的域名写死进链接。 */}}
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ "/" | relURL }}">
+      {{ partial "logo.html" . }}
+      <span class="brand-text">
+        <span class="brand-name">{{ site.Params.brand }}</span>
+        <span class="brand-en">{{ site.Params.brandEn }}</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      {{- range site.Menus.main }}
+        <a class="nav-link{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} is-active{{ end }}" href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <span class="header-balance" aria-hidden="true"></span>
+  </div>
+</header>

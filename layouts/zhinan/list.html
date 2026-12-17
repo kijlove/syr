@@ -1,0 +1,120 @@
+{{/* 维权指南列表页。content/zhinan/ 是一个栏目，Hugo 会用 layouts/zhinan/list.html 渲染它的首页。
+    .RegularPages 是这个栏目里的每一篇文章，不含 _index.md。
+    文章正文由 Markdown 生成；分类、搜索和分页在浏览器里完成，原因和网站导航一样：页面生成之后不再有服务器。 */}}
+{{ define "main" }}
+{{- $pages := .RegularPages.ByDate.Reverse -}}
+{{- $featuredList := where $pages "Params.featured" true -}}
+{{- $ordered := .Params.categories | default slice -}}
+{{- range $pages -}}
+  {{- $name := .Params.category -}}
+  {{- if and $name (not (in $ordered $name)) -}}
+    {{- $ordered = $ordered | append $name -}}
+  {{- end -}}
+{{- end -}}
+<div class="wrap guide">
+  <nav class="crumb" aria-label="当前位置">
+    <a href="{{ "/" | relURL }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.8 1.5 7.2V14h4.2v-4.2h4.6V14H14.5V7.2z"/></svg>首页</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">维权指南</span>
+  </nav>
+
+  <section class="guide-hero">
+    <div>
+      <h1 class="hero-title"><span class="title-bar" aria-hidden="true"></span><span>{{ .Title }}</span></h1>
+      <p class="hero-lead">{{ .Params.lead }}</p>
+    </div>
+    <form class="search" id="guide-search" role="search">
+      <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m12.4 12.4 4 4"/></svg>
+      <label class="visually-hidden" for="guide-q">搜索文章、问题或关键词</label>
+      <input id="guide-q" type="search" placeholder="搜索文章、问题或关键词" autocomplete="off" enterkeyhint="search">
+      <button type="submit">搜索</button>
+    </form>
+  </section>
+
+  <div class="guide-layout">
+    <div class="guide-main">
+      <div class="filters" role="group" aria-label="按分类筛选文章">
+        <button type="button" class="chip is-active" data-guide-category="all" aria-pressed="true">全部文章</button>
+        {{- range $ordered }}
+          <button type="button" class="chip" data-guide-category="{{ . }}" aria-pressed="false">{{ . }}</button>
+        {{- end }}
+      </div>
+
+      {{/* 精选只取最新的一篇 featured: true。它不重复出现在下面的卡片列表里。 */}}
+      {{- with $featuredList }}
+      {{- with index . 0 }}
+        <article class="guide-featured" id="guide-featured" data-category="{{ .Params.category }}" data-search="{{ printf "%s %s %s" .Title .Summary .Params.category }}">
+          <div>
+            <p class="guide-kicker"><span>编辑精选</span> / {{ .Params.category }}</p>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <p>{{ .Summary }}</p>
+            <p class="guide-meta">{{ .Date.Format "2006.01.02" }} · 阅读约 {{ .ReadingTime }} 分钟</p>
+            <a class="guide-more" href="{{ .RelPermalink }}">阅读全文 <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="guide-featured-art">{{ partial "guide-art.html" (dict "category" .Params.category) }}</div>
+        </article>
+      {{- end }}
+      {{- end }}
+
+      <div class="guide-latest-head">
+        <h2>最新文章</h2>
+        <label class="guide-sort">
+          <span class="visually-hidden">排序</span>
+          <select id="guide-sort">
+            <option value="newest">按发布时间排序</option>
+            <option value="oldest">最早发布在前</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="guide-list" id="guide-list">
+        {{- range $pages }}
+          {{- if not .Params.featured }}
+            {{ partial "guide-card.html" . }}
+          {{- end }}
+        {{- end }}
+      </div>
+      <p class="empty" id="guide-empty" hidden>没有符合条件的文章。换一个分类，或缩短关键词。</p>
+      <nav class="pager" id="guide-pager" aria-label="文章分页"></nav>
+    </div>
+
+    <aside class="guide-side">
+      <section class="guide-panel">
+        <h2>文章分类</h2>
+        <ul>
+          {{- range $ordered }}
+            {{- $name := . -}}
+            {{- $count := 0 -}}
+            {{- range $pages -}}
+              {{- if eq .Params.category $name }}{{ $count = add $count 1 }}{{ end -}}
+            {{- end }}
+            <li>
+              <button type="button" data-guide-category="{{ $name }}">
+                <span>{{ $name }}</span>
+                <span class="guide-count">{{ $count }} 篇</span>
+              </button>
+            </li>
+          {{- end }}
+        </ul>
+      </section>
+
+      {{/* 热门阅读这里用最新 3 篇。以后如果要手工指定，可以再给文章加一个字段。 */}}
+      <section class="guide-panel">
+        <h2>热门阅读</h2>
+        <ol class="guide-hot">
+          {{- range $index, $page := first 3 $pages }}
+            <li>
+              <span>{{ printf "%02d" (add $index 1) }}</span>
+              <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+            </li>
+          {{- end }}
+        </ol>
+      </section>
+
+      <p class="guide-note">文章仅供一般信息参考，具体情况请以法律规定和官方渠道为准。</p>
+    </aside>
+  </div>
+</div>
+{{- $js := resources.Get "js/guide.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}
